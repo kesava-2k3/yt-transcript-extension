@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>YT Transcript Cleaner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 400px;
+      min-height: 200px;
+      font-family: "Segoe UI", sans-serif;
+      background: #0f0f0f;
+      color: #e8e8e8;
+      padding: 16px;
+    }
+    h1 {
+      font-size: 15px;
+      color: #ff4444;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    #status {
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 10px;
+      min-height: 20px;
+    }
+    #transcript {
+      width: 100%;
+      height: 300px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 6px;
+      color: #e8e8e8;
+      font-size: 12px;
+      font-family: monospace;
+      padding: 10px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.85; }
+    #fetchBtn { background: #ff4444; color: #fff; }
+    #copyBtn  { background: #2a2a2a; color: #e8e8e8; border: 1px solid #444; }
+    #copyBtn.copied { background: #1a5c1a; color: #7dff7d; border-color: #2d8c2d; }
+    .hint {
+      font-size: 11px;
+      color: #666;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h1>▶ YT Transcript Cleaner</h1>
+  <div id="status">Open a YouTube video, then click Extract.</div>
+
+  <div class="btn-row">
+    <button id="fetchBtn">⬇ Extract Transcript</button>
+    <button id="copyBtn">⎘ Copy</button>
+  </div>
+
+  <br/>
+  <textarea id="transcript" placeholder="Transcript will appear here..."></textarea>
+
+  <p class="hint">💡 If extraction fails, click the "⋯" menu on YouTube → "Show transcript" first, then try again.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
